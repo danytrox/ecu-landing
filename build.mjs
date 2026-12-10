@@ -213,7 +213,9 @@ const indexHtml = `<!DOCTYPE html>
 <meta name="description" content="${esc(idx.meta.description)}">
 <meta name="theme-color" content="${esc(site.themeColor)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="icon" href="/assets/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="${esc(site.brand)}">
@@ -444,7 +446,7 @@ mkdirSync(DIST, { recursive: true });
 
 writeFileSync(join(DIST, 'index.html'), indexHtml);
 
-const statics = ['404.html', '_headers', 'robots.txt', 'sitemap.xml', 'tokens.css', 'styles.css', 'main.js', 'assets'];
+const statics = ['404.html', '_headers', 'robots.txt', 'sitemap.xml', 'tokens.css', 'styles.css', 'main.js', 'favicon.ico', 'assets'];
 for (const item of statics) {
   const src = join(ROOT, item);
   if (!existsSync(src)) throw new Error(`Falta el archivo estático: ${item}`);

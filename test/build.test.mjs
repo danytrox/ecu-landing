@@ -61,9 +61,9 @@ test('dist/ only holds published files', () => {
   const res = build();
   assert.equal(res.status, 0, res.stderr);
   const published = new Set(['index.html', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'tokens.css',
-    'styles.css', 'main.js', 'assets', 'admin', '.ecu-landing-build', '.assetsignore']);
+    'styles.css', 'main.js', 'favicon.ico', 'assets', 'admin', '.ecu-landing-build', '.assetsignore']);
   assert.deepEqual(readdirSync(res.outDir).filter(f => !published.has(f)), []);
-  for (const f of ['index.html', '404.html', '_headers', 'admin/index.html', 'assets/logo.png']) {
+  for (const f of ['index.html', '404.html', '_headers', 'favicon.ico', 'admin/index.html', 'assets/logo.png', 'assets/favicon-32.png', 'assets/apple-touch-icon.png']) {
     assert.ok(existsSync(join(res.outDir, f)), `${f} missing`);
   }
   assert.match(res.page('.assetsignore'), /^\.ecu-landing-build$/m);
@@ -183,5 +183,17 @@ test('editor schema covers exactly the content keys', () => {
     const inSchema = new Set(page.sections.flatMap(s => fieldKeys(s.fields, s.key ?? '')));
     assert.deepEqual([...inContent].filter(k => !inSchema.has(k)), [], `${page.path}: not editable`);
     assert.deepEqual([...inSchema].filter(k => !inContent.has(k)), [], `${page.path}: editor fields without content`);
+  }
+});
+
+test('favicons are square icons, never the wide logo', () => {
+  const res = build();
+  assert.equal(res.status, 0, res.stderr);
+  for (const page of ['index.html', '404.html', 'admin/index.html']) {
+    const html = res.page(page);
+    assert.match(html, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">/, page);
+    assert.match(html, /<link rel="icon" href="\/assets\/favicon-32\.png" type="image\/png" sizes="32x32">/, page);
+    assert.match(html, /<link rel="apple-touch-icon" href="\/assets\/apple-touch-icon\.png">/, page);
+    assert.doesNotMatch(html, /rel="icon" href="\/assets\/logo\.png"/, page);
   }
 });
