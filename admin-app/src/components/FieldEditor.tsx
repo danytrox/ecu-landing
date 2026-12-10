@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import type { Field } from '@/lib/schema';
 import { emptyItem, itemTitle } from '@/lib/schema';
 import { moveItem, removeItem } from '@/lib/edit';
+import { ImageField } from './ImageField';
 
 interface Props {
   field: Field;
@@ -70,6 +71,7 @@ export function FieldEditor(props: Props) {
   const { field } = props;
   if (field.widget === 'object') return <ObjectField {...props} />;
   if (field.widget === 'list') return field.fields ? <ObjectListField {...props} /> : <TextListField {...props} />;
+  if (field.widget === 'image') return <ImageField {...props} />;
   return <TextField {...props} />;
 }
 

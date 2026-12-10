@@ -173,3 +173,72 @@ test('session token lives in sessionStorage and a legacy localStorage token is w
   assert.equal(readToken(), null);
   delete globalThis.localStorage; delete globalThis.sessionStorage;
 });
+
+test('uploadPath: safe, unique file name under assets/uploads with the right extension', async () => {
+  const { uploadPath } = await import('../admin-app/src/lib/upload.ts');
+  const at = new Date(Date.UTC(2026, 11, 10, 14, 5, 9));
+  assert.equal(uploadPath('Foto Recepción Ñuñoa.JPG', 'image/jpeg', at), 'assets/uploads/foto-recepcion-nunoa-20261210-140509.jpg');
+  assert.equal(uploadPath('logo.png', 'image/png', at), 'assets/uploads/logo-20261210-140509.png');
+  assert.equal(uploadPath('../../etc/passwd.webp', 'image/webp', at), 'assets/uploads/etc-passwd-20261210-140509.webp');
+  assert.equal(uploadPath('¿?.jpg', 'image/jpeg', at), 'assets/uploads/imagen-20261210-140509.jpg');
+  assert.match(uploadPath('x'.repeat(200) + '.jpg', 'image/jpeg', at), /^assets\/uploads\/x{40}-20261210-140509\.jpg$/);
+});
+
+test('uploaded image paths pass the site image check', async () => {
+  const { uploadPath } = await import('../admin-app/src/lib/upload.ts');
+  const { validatePage } = await import('../admin-app/src/lib/validate.ts');
+  const { PAGES } = await import('../admin-app/src/lib/schema.ts');
+  const { readFileSync } = await import('node:fs');
+  const page = PAGES.find(p => p.id === 'index');
+  const data = JSON.parse(readFileSync(new URL('../content/index.json', import.meta.url), 'utf8'));
+  data.hero.image.src = '/' + uploadPath('Fachada nueva.jpg', 'image/jpeg', new Date());
+  assert.deepEqual(validatePage(page, data), []);
+});
+
+test('checkImage: only JPG, PNG or WebP up to 15 MB', async () => {
+  const { checkImage } = await import('../admin-app/src/lib/upload.ts');
+  assert.equal(checkImage({ type: 'image/jpeg', size: 1000 }), null);
+  assert.equal(checkImage({ type: 'image/png', size: 1000 }), null);
+  assert.equal(checkImage({ type: 'image/webp', size: 1000 }), null);
+  assert.match(checkImage({ type: 'image/svg+xml', size: 1000 }), /JPG, PNG o WebP/);
+  assert.match(checkImage({ type: 'application/pdf', size: 1000 }), /JPG, PNG o WebP/);
+  assert.match(checkImage({ type: 'image/jpeg', size: 15 * 1024 * 1024 + 1 }), /15 MB/);
+});
+
+test('createFile commits a new binary file without sha and returns its path', async () => {
+  const calls = [];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, init });
+    return new Response(JSON.stringify({ content: { path: 'assets/uploads/a.jpg', sha: 'new' } }), { status: 201 });
+  };
+  const { createFile } = await import('../admin-app/src/lib/github.ts');
+  const out = await createFile({ token: 't', repo: 'o/r', branch: 'main', path: 'assets/uploads/a.jpg', base64: 'AAEC', fetch: fakeFetch });
+  assert.equal(out, 'assets/uploads/a.jpg');
+  assert.equal(calls[0].url, 'https://api.github.com/repos/o/r/contents/assets/uploads/a.jpg');
+  assert.equal(calls[0].init.method, 'PUT');
+  assert.deepEqual(JSON.parse(calls[0].init.body), { message: 'content: upload assets/uploads/a.jpg', content: 'AAEC', branch: 'main' });
+});
+
+test('createFile refuses paths outside assets/uploads', async () => {
+  const { createFile } = await import('../admin-app/src/lib/github.ts');
+  const never = async () => { throw new Error('fetch should not run'); };
+  for (const path of ['content/site.json', 'assets/uploads/../build.mjs', 'assets/logo.png']) {
+    await assert.rejects(createFile({ token: 't', repo: 'o/r', branch: 'main', path, base64: 'AA', fetch: never }), /assets\/uploads/);
+  }
+});
+
+test('every image field in the editor uses the image widget', async () => {
+  const { PAGES } = await import('../admin-app/src/lib/schema.ts');
+  const seen = [];
+  const walk = fields => fields.forEach(f => {
+    if (f.fields) walk(f.fields);
+    if (f.name === 'src' || f.name === 'photo') seen.push(f);
+  });
+  PAGES.forEach(p => p.sections.forEach(s => walk(s.fields)));
+  assert.ok(seen.length >= 4);
+  for (const f of seen) {
+    if (f.widget === 'object') continue;
+    assert.equal(f.widget, 'image', f.label);
+    assert.ok(!f.advanced, `${f.label} must be visible without advanced options`);
+  }
+});

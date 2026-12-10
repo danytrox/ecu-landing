@@ -18,7 +18,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    localContent({ contentDir: process.env.CONTENT_DIR ? resolve(process.env.CONTENT_DIR) : resolve(repo, 'content') })
+    localContent({ contentDir: process.env.CONTENT_DIR ? resolve(process.env.CONTENT_DIR) : resolve(repo, 'content'), repoDir: repo })
   ],
   resolve: { alias: { '@': resolve(here, 'src') } },
   build: { outDir: resolve(here, 'dist'), emptyOutDir: true },

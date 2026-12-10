@@ -1,6 +1,6 @@
 // Where content is read from and committed to: GitHub in production,
 // the dev server's local-content middleware with `npm run dev:admin`.
-import { loadFile, saveFile } from './github.ts';
+import { createFile, loadFile, saveFile } from './github.ts';
 
 export interface StoredFile { text: string; sha: string }
 
@@ -8,6 +8,8 @@ export interface Backend {
   kind: 'github' | 'local';
   load(path: string): Promise<StoredFile>;
   save(path: string, text: string, sha: string): Promise<string>;
+  /** Commits a new image (base64 bytes) at a path under assets/uploads. */
+  uploadImage(path: string, base64: string): Promise<void>;
 }
 
 export const REPO = 'danytrox/ecu-landing';
@@ -26,14 +28,15 @@ export function githubBackend(token: string): Backend {
   return {
     kind: 'github',
     load: path => loadFile({ token, repo: REPO, branch: BRANCH, path }),
-    save: (path, text, sha) => saveFile({ token, repo: REPO, branch: BRANCH, path, text, sha })
+    save: (path, text, sha) => saveFile({ token, repo: REPO, branch: BRANCH, path, text, sha }),
+    uploadImage: async (path, base64) => { await createFile({ token, repo: REPO, branch: BRANCH, path, base64 }); }
   };
 }
 
 export function localBackend(): Backend {
-  const url = (path: string) => `${import.meta.env.BASE_URL}__local/content?path=${encodeURIComponent(path)}`;
-  const call = async (path: string, init?: RequestInit) => {
-    const res = await fetch(url(path), init);
+  const url = (path: string, kind = 'content') => `${import.meta.env.BASE_URL}__local/${kind}?path=${encodeURIComponent(path)}`;
+  const call = async (path: string, init?: RequestInit, kind?: string) => {
+    const res = await fetch(url(path, kind), init);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new BackendError(res.status, data.message || `Error ${res.status}`);
     return data;
@@ -43,6 +46,9 @@ export function localBackend(): Backend {
     load: path => call(path),
     save: async (path, text, sha) => (await call(path, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, sha })
-    })).sha
+    })).sha,
+    uploadImage: async (path, base64) => {
+      await call(path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base64 }) }, 'upload');
+    }
   };
 }

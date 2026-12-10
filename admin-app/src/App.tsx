@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Login } from '@/components/Login';
 import { Editor } from '@/components/Editor';
+import { UploadContext } from '@/components/ImageField';
 import { PAGES } from '@/lib/schema';
 import { serializeContent } from '@/lib/json';
 import { type Backend, type StoredFile, REPO, githubBackend, localBackend } from '@/lib/backend';
@@ -177,7 +178,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <UploadContext.Provider value={backend.uploadImage}>
       <Editor
         drafts={Object.fromEntries(Object.entries(files).map(([id, f]) => [id, f.draft]))}
         dirtyPages={dirtyPages}
@@ -208,6 +209,6 @@ export default function App() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </>
+    </UploadContext.Provider>
   );
 }

@@ -64,4 +64,4 @@ El editor queda en `<sitio>/admin/`: se entra con GitHub, se elige la sección, 
 
 Solo pueden publicar cuentas de GitHub con permiso de escritura en el repositorio (el editor lo comprueba al entrar). El login pide el permiso `public_repo`, por eso el repositorio es público: no guardes secretos en él.
 
-Las fotos se cambian subiendo el archivo a `assets/` del repositorio y escribiendo su ruta (`/assets/foto.jpg`) en el campo correspondiente del editor.
+Las fotos se cambian desde el mismo editor con **Subir imagen** (JPG, PNG o WebP, hasta 15 MB). El navegador achica la foto a 1600 px como máximo y la sube de inmediato como un commit propio a `assets/uploads/` (`content: upload assets/uploads/<nombre>.jpg`); el campo queda apuntando a la foto nueva. Para que aparezca en el sitio hay que **Publicar cambios** igual que con los textos. Una foto subida y nunca publicada queda en `assets/uploads/` sin usarse; se puede borrar del repositorio.

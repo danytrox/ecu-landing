@@ -1,6 +1,6 @@
 // Editor schema: fields, labels and hints for every content file.
 // Mirrors content/*.json and what build.mjs renders, grouped into sections for the sidebar.
-export type Widget = 'string' | 'text' | 'color' | 'select' | 'object' | 'list';
+export type Widget = 'string' | 'text' | 'color' | 'select' | 'image' | 'object' | 'list';
 
 export interface Field {
   name: string;
@@ -53,7 +53,8 @@ const obj = (name: string, label: string, fields: Field[], extra: Partial<Field>
   ({ name, label, widget: 'object', fields, ...extra });
 
 const HREF_HINT = 'Sección de esta página (#contacto), ruta (/) o dirección https://';
-const IMG_HINT = 'Ruta de una imagen del sitio, por ejemplo /assets/hero.jpg. Para usar una foto nueva hay que subirla primero a la carpeta assets/ del repositorio.';
+const IMG_HINT = 'JPG, PNG o WebP. Las fotos grandes se achican solas a 1600 px antes de subirlas.';
+const img = (name: string, label: string): Field => ({ name, label, widget: 'image', hint: IMG_HINT });
 const HIGHLIGHT_HINT = 'Se muestra en celeste al final del título.';
 const LINES_HINT = 'Cada salto de línea se respeta en la página.';
 
@@ -126,7 +127,7 @@ export const PAGES: Page[] = [
           s('ctaSecondary', 'Botón secundario'),
           s('ctaSecondaryHref', 'Enlace botón secundario', { hint: HREF_HINT }),
           list('facts', 'Datos destacados', [s('value', 'Dato (en negrita)'), s('text', 'Texto')], { min: 1, summary: 'value' }),
-          obj('image', 'Imagen', [s('src', 'Archivo', { advanced: true, hint: IMG_HINT }), s('alt', 'Descripción de la imagen')])
+          obj('image', 'Imagen', [img('src', 'Archivo'), s('alt', 'Descripción de la imagen')])
         ]
       },
       {
@@ -152,7 +153,7 @@ export const PAGES: Page[] = [
         fields: [
           ...titled('heading', 'headingHighlight'), t('intro', 'Introducción'),
           list('photos', 'Fotos (la primera va grande)', [
-            s('caption', 'Leyenda'), s('alt', 'Descripción de la foto'), s('src', 'Archivo', { advanced: true, hint: IMG_HINT })
+            s('caption', 'Leyenda'), s('alt', 'Descripción de la foto'), img('src', 'Archivo')
           ], { min: 1, summary: 'caption' })
         ]
       },
@@ -166,7 +167,7 @@ export const PAGES: Page[] = [
           t('body', 'Segundo párrafo (resto)'),
           s('signatureName', 'Firma: nombre'),
           s('signatureRole', 'Firma: cargo'),
-          obj('photo', 'Foto', [s('src', 'Archivo', { advanced: true, hint: IMG_HINT }), s('alt', 'Descripción de la foto')])
+          obj('photo', 'Foto', [img('src', 'Archivo'), s('alt', 'Descripción de la foto')])
         ]
       },
       {
@@ -174,7 +175,7 @@ export const PAGES: Page[] = [
         fields: [
           ...titled('heading', 'headingHighlight'), t('intro', 'Introducción'),
           list('members', 'Profesionales', [
-            s('name', 'Nombre'), s('role', 'Profesión'), s('photo', 'Foto', { hint: IMG_HINT })
+            s('name', 'Nombre'), s('role', 'Profesión'), img('photo', 'Foto')
           ], { min: 1, summary: 'name' })
         ]
       },

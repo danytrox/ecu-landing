@@ -1,4 +1,6 @@
-// Minimal GitHub contents API client (read a file, commit a new version of it).
+// Minimal GitHub contents API client (read a file, commit a new version of it,
+// commit a new uploaded image).
+import { isUploadPath } from './upload.ts';
 const API = 'https://api.github.com';
 
 type FetchFn = typeof fetch;
@@ -67,6 +69,18 @@ export async function saveFile({ token, repo, branch, path, text, sha, fetch: fe
     body: JSON.stringify(buildPutBody({ path, text, sha, branch }))
   });
   return String((data.content as { sha?: string } | undefined)?.sha ?? '');
+}
+
+/** Commits a new image under assets/uploads (base64 bytes). Returns its repo path. */
+export async function createFile({ token, repo, branch, path, base64, fetch: fetchFn = fetch }: Common & { base64: string }) {
+  if (!isUploadPath(path)) throw new GitHubError(0, 'Solo se pueden subir imágenes a assets/uploads.');
+  const url = `${API}/repos/${repo}/contents/${encodePath(path)}`;
+  const data = await request(fetchFn, url, {
+    method: 'PUT',
+    headers: { ...headers(token), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: `content: upload ${path}`, content: base64, branch })
+  });
+  return String((data.content as { path?: string } | undefined)?.path ?? path);
 }
 
 export async function canPush({ token, repo, fetch: fetchFn = fetch }: { token: string; repo: string; fetch?: FetchFn }) {
