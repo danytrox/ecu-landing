@@ -120,7 +120,7 @@ export default function App() {
 
   const siteUrl = useMemo(() => {
     const domain = files ? (JSON.parse(files.site.original.text) as { domain?: string }).domain : undefined;
-    return domain || 'https://ecu.landingconvierte.cl';
+    return domain || 'https://ecusaludintegral.landingconvierte.cl';
   }, [files]);
 
   const publish = async () => {

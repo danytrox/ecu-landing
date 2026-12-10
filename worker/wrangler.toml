@@ -5,5 +5,5 @@ compatibility_date = "2026-10-01"
 [vars]
 # Origin allowed to receive the GitHub token (the site that hosts /admin).
 # Change it to the final domain (e.g. https://www.ecusaludintegral.cl) once it points to the site.
-ALLOWED_ORIGIN = "https://ecu.landingconvierte.cl"
+ALLOWED_ORIGIN = "https://ecusaludintegral.landingconvierte.cl"
 # Secrets (set with `wrangler secret put`): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
