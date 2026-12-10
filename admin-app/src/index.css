@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ECU landing tokens (tokens.css) mapped onto shadcn's variables. Light only.
+   System fonts: the editor CSP only allows its own origin. */
+:root {
+  color-scheme: light;
+  --navy: #00357B;
+  --sky: #0097C0;
+  --sky-deep: #007a9c;
+  --ink: #12234a;
+  --mist: #eef6fb;
+  --line: #d8e7f2;
+  --line-strong: #b9d2e6;
+  --muted-ink: #5f6e88;
+  --violeta: #7b4fd6;
+  --error: #c62828;
+
+  --radius: 10px;
+  --background: var(--mist);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
+  --secondary: #e3eff8;
+  --secondary-foreground: var(--ink);
+  --muted: #f5fafd;
+  --muted-foreground: var(--muted-ink);
+  --accent: #e3eff8;
+  --accent-foreground: var(--navy);
+  --destructive: var(--error);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--sky);
+  --plano: var(--mist);
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-plano: var(--plano);
+  --color-violeta: var(--violeta);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+  }
+  ::selection { color: #fff; background: var(--sky); }
+}
+
+/* Display headings, like the landing's Lexend titles */
+.font-display {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  color: var(--navy);
+}
+
+/* Soft brand background for the login screen */
+.blueprint {
+  background-color: var(--mist);
+  background-image:
+    radial-gradient(900px 520px at 85% -10%, rgba(0, 151, 192, .14), transparent 60%),
+    radial-gradient(700px 480px at 0% 110%, rgba(0, 53, 123, .10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Brand rule under the header */
+.neon-rule { position: relative; border-bottom: 1px solid var(--line); }
+
+/* The one primary action */
+.glow-signal { box-shadow: 0 8px 20px -12px rgba(0, 53, 123, .6); }
+.glow-signal:hover:not(:disabled) { background: #00296a; }
+
+.brand-mark { display: block; }
