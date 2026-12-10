@@ -1,0 +1,38 @@
+{
+  "brand": "ECU Salud Integral",
+  "domain": "https://ecu-landing.danery-arriagada.workers.dev",
+  "themeColor": "#00357B",
+  "skipLink": "Ir al contenido",
+  "whatsapp": {
+    "number": "56956433313",
+    "display": "+56 9 5643 3313",
+    "bookingMessage": "Hola, quiero agendar una hora en ECU",
+    "floatLabel": "Escríbenos por WhatsApp"
+  },
+  "nav": [
+    {
+      "label": "Inicio",
+      "href": "#inicio"
+    },
+    {
+      "label": "Servicios",
+      "href": "#especialidades"
+    },
+    {
+      "label": "Espacios",
+      "href": "#espacios"
+    },
+    {
+      "label": "Nosotros",
+      "href": "#nosotros"
+    },
+    {
+      "label": "Contacto",
+      "href": "#contacto"
+    }
+  ],
+  "navCta": "Agenda tu hora",
+  "footer": {
+    "legal": "© {year} ECU Salud Integral · San Bernardo"
+  }
+}

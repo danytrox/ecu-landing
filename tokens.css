@@ -1,0 +1,23 @@
+/* Design tokens: the only place raw values live */
+:root {
+  --navy: #00357B;
+  --sky: #0097C0;
+  --ink: #12234a;
+  --body: #3d4b66;
+  --mist: #eef6fb;
+  --line: #d8e7f2;
+  --white: #ffffff;
+  --muted: #5f6e88;
+  --on-navy: #d6e6f7;
+  --on-navy-accent: #7fd3ea;
+  --violet: #7b4fd6;
+  --green: #2f9e55;
+  --star: #f6b400;
+  --wa: #25D366;
+  --r-xl: 32px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --shadow: 0 10px 30px -18px rgba(0, 53, 123, .35);
+  --ff-head: "Lexend", system-ui, sans-serif;
+  --ff-body: "Nunito Sans", system-ui, sans-serif;
+}

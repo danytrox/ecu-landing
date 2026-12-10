@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "ECU Salud Integral · Centro de salud integral en San Bernardo",
+    "description": "Centro de salud integral en San Bernardo. Fonoaudiología, terapia ocupacional, psicología, psicopedagogía, nutrición y evaluación ADOS-2. Atención Fonasa.",
+    "ogTitle": "ECU Salud Integral · San Bernardo",
+    "ogDescription": "Atención profesional y cercana para favorecer el desarrollo, el bienestar y la calidad de vida de personas y familias.",
+    "ogImageAlt": "Recepción de ECU Salud Integral con el logo en la pared",
+    "canonical": "https://ecu-landing.danery-arriagada.workers.dev/"
+  },
+  "hero": {
+    "eyebrow": "Centro de salud integral",
+    "title": "Acompañamos cada etapa de tu",
+    "titleHighlight": "aprendizaje.",
+    "lead": "Atención profesional y cercana para favorecer el desarrollo, el bienestar y la calidad de vida de personas y familias.",
+    "ctaPrimary": "Agenda tu hora",
+    "ctaSecondary": "Conócenos",
+    "ctaSecondaryHref": "#nosotros",
+    "facts": [
+      {
+        "value": "Fonasa",
+        "text": "atendemos pacientes"
+      },
+      {
+        "value": "6 años",
+        "text": "en San Bernardo"
+      },
+      {
+        "value": "4,8",
+        "text": "en Google"
+      }
+    ],
+    "image": {
+      "src": "/assets/hero.jpg",
+      "alt": "Recepción de ECU Salud Integral con el logo en la pared"
+    }
+  },
+  "about": {
+    "title": "Un espacio para acompañar\ny potenciar",
+    "titleHighlight": "cada desarrollo.",
+    "lead": "Somos un centro de salud integral en San Bernardo que entrega atención profesional, cercana y de calidad, con un enfoque en el bienestar, el aprendizaje y la inclusión."
+  },
+  "why": {
+    "heading": "¿Por qué elegir ECU?",
+    "intro": "Más que un centro de salud integral, queremos ser un espacio de confianza para ti y tu familia.",
+    "items": [
+      {
+        "icon": "heart",
+        "title": "Atención Fonasa",
+        "text": "Facilitamos el acceso a nuestras terapias con atención para pacientes Fonasa."
+      },
+      {
+        "icon": "wallet",
+        "title": "Valores accesibles",
+        "text": "Buscamos acercar la atención terapéutica a más familias, con valores que faciliten el acceso."
+      },
+      {
+        "icon": "pin",
+        "title": "Buena ubicación",
+        "text": "Estamos a pasos del MetroTren de San Bernardo, para que llegar sea fácil."
+      },
+      {
+        "icon": "cal",
+        "title": "6 años de experiencia",
+        "text": "Acompañando a personas y familias, construyendo confianza y compromiso en cada proceso."
+      },
+      {
+        "icon": "team",
+        "title": "Equipo profesional",
+        "text": "Distintas especialidades y profesionales comprometidos con una atención integral."
+      },
+      {
+        "icon": "home",
+        "title": "Aquí somos una familia",
+        "text": "Queremos que cada persona se sienta acogida, escuchada y acompañada en su proceso."
+      }
+    ]
+  },
+  "specialties": {
+    "heading": "Nuestras especialidades",
+    "intro": "Atención orientada al bienestar, el aprendizaje y el desarrollo integral.",
+    "items": [
+      {
+        "icon": "fono",
+        "color": "sky",
+        "name": "Fonoaudiología"
+      },
+      {
+        "icon": "to",
+        "color": "navy",
+        "name": "Terapia ocupacional"
+      },
+      {
+        "icon": "psi",
+        "color": "violet",
+        "name": "Psicología"
+      },
+      {
+        "icon": "psp",
+        "color": "sky",
+        "name": "Psicopedagogía"
+      },
+      {
+        "icon": "nut",
+        "color": "green",
+        "name": "Nutrición"
+      },
+      {
+        "icon": "ados",
+        "color": "navy",
+        "name": "Evaluación ADOS-2"
+      }
+    ]
+  },
+  "spaces": {
+    "heading": "Un lugar pensado para",
+    "headingHighlight": "ti y tu familia.",
+    "intro": "Un entorno acogedor, preparado para acompañar cada proceso de desarrollo y bienestar.",
+    "photos": [
+      {
+        "src": "/assets/fachada.jpg",
+        "alt": "Fachada azul de ECU Salud Integral",
+        "caption": "Nuestra casa en San Bernardo"
+      },
+      {
+        "src": "/assets/recepcion.jpg",
+        "alt": "Recepción",
+        "caption": "Recepción"
+      },
+      {
+        "src": "/assets/sala-juego.jpg",
+        "alt": "Sala de juego con piso de goma eva",
+        "caption": "Sala de juego"
+      },
+      {
+        "src": "/assets/sala-mesa.jpg",
+        "alt": "Box de atención con mesa infantil",
+        "caption": "Box de atención"
+      },
+      {
+        "src": "/assets/sala-sensorial.jpg",
+        "alt": "Sala de integración sensorial con columpio",
+        "caption": "Sala sensorial"
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Detrás de ECU",
+    "heading": "Una historia construida para",
+    "headingHighlight": "acompañar a las familias.",
+    "intro": "Detrás de ECU existe una historia, un propósito y el compromiso de entregar un espacio donde cada persona y familia pueda sentirse acompañada.",
+    "bodyBold": "Eugenio Cartagena Ulloa, director de ECU,",
+    "body": "ha impulsado el crecimiento del centro con la convicción de acercar una atención integral, humana y de calidad a la comunidad.",
+    "signatureName": "Eugenio Cartagena Ulloa",
+    "signatureRole": "Director de ECU Salud Integral",
+    "photo": {
+      "src": "/assets/director.jpg",
+      "alt": "Eugenio Cartagena Ulloa en ECU"
+    }
+  },
+  "team": {
+    "heading": "Personas que acompañan",
+    "headingHighlight": "personas.",
+    "intro": "Un equipo multidisciplinario, comprometido con el bienestar, el desarrollo y la inclusión de cada persona y familia.",
+    "members": [
+      {
+        "name": "Sebastián Valenzuela",
+        "role": "Psicólogo",
+        "photo": "/assets/team-sebastian.jpg"
+      },
+      {
+        "name": "Javiera Artus",
+        "role": "Terapeuta ocupacional",
+        "photo": "/assets/team-javiera.jpg"
+      },
+      {
+        "name": "Valentina Ortiz",
+        "role": "Terapeuta ocupacional",
+        "photo": "/assets/team-valentina.jpg"
+      },
+      {
+        "name": "Priscila Orellana",
+        "role": "Psicóloga",
+        "photo": "/assets/team-priscila.jpg"
+      },
+      {
+        "name": "Nicole Silva",
+        "role": "Psicopedagoga",
+        "photo": "/assets/team-nicole.jpg"
+      },
+      {
+        "name": "Matías Pavez",
+        "role": "Fonoaudiólogo",
+        "photo": "/assets/team-matias.jpg"
+      }
+    ]
+  },
+  "reviews": {
+    "heading": "La confianza de",
+    "headingHighlight": "nuestras familias.",
+    "intro": "Conoce las experiencias de quienes han confiado en ECU.",
+    "scoreLabel": "Calificación en Google",
+    "score": "4,8",
+    "count": "19 reseñas",
+    "items": [
+      {
+        "name": "Marcela R.",
+        "color": "violet",
+        "text": "Excelente equipo, muy profesionales y cercanas. Han sido un gran apoyo en el desarrollo de mi hijo."
+      },
+      {
+        "name": "Carolina V.",
+        "color": "navy",
+        "text": "Un centro con un trato humano y muy comprometido. Siempre informan los avances y trabajan en equipo con la familia."
+      },
+      {
+        "name": "Javier P.",
+        "color": "green",
+        "text": "Muy buena experiencia. Se nota la dedicación y el cariño en la atención. 100% recomendable."
+      }
+    ],
+    "linkText": "Ver todas las reseñas en Google",
+    "linkHref": "https://www.google.com/maps/search/?api=1&query=ECU+Salud+Integral+San+Bernardo"
+  },
+  "contact": {
+    "heading": "Estamos",
+    "headingHighlight": "cerca de ti.",
+    "intro": "Queremos que llegar a ECU sea fácil para ti y tu familia.",
+    "locationTitle": "Nuestra ubicación",
+    "address": "Av. Colón Norte 040, San Bernardo, RM",
+    "addressNote": "A pasos del MetroTren San Bernardo",
+    "mapQuery": "Av. Colón Norte 040, San Bernardo, Chile",
+    "hoursTitle": "Horario de atención",
+    "hours": "Lunes a viernes: 09:00 – 19:00\nSábado: 09:00 – 15:00",
+    "whatsappTitle": "WhatsApp y teléfono",
+    "whatsappNote": "Agenda tu hora de forma directa.",
+    "instagramTitle": "Síguenos en Instagram",
+    "instagramHandle": "@ecu_saludintegral",
+    "instagramHref": "https://www.instagram.com/ecu_saludintegral/",
+    "instagramNote": "Nuestras actividades y novedades.",
+    "parkingTitle": "Estacionamiento",
+    "parkingText": "Estacionamiento exclusivo para pacientes.",
+    "mapLinkText": "Cómo llegar en Google Maps"
+  },
+  "cta": {
+    "heading": "¿Quieres agendar una evaluación?",
+    "text": "Conversemos sobre tus necesidades y cómo podemos apoyarte.",
+    "button": "Agenda tu hora",
+    "whatsappMessage": "Hola, quiero agendar una evaluación en ECU"
+  }
+}
