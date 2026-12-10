@@ -1,0 +1,8 @@
+.playwright-mcp/
+.atl/
+odd/
+dist/
+admin-app/dist/
+node_modules/
+worker/.wrangler/
+.wrangler/
