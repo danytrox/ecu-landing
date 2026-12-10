@@ -51,7 +51,7 @@ npm run dev:admin                      # editor en modo local: http://localhost:
    ```
 
 4. **Conectar el editor con el login**: en el Worker `ecu-landing` → Settings → Build → Variables and secrets, crea `CMS_AUTH_BASE_URL` con la URL del Worker OAuth y vuelve a desplegar.
-5. **Dominio**: en el Worker `ecu-landing` → Settings → Domains & Routes → Add → Custom domain (`ecusaludintegral.cl` y `www.…`). Después actualiza el dominio en estos lugares:
+5. **Dominio**: en el Worker `ecu-landing` → Settings → Domains & Routes → Add → Custom domain (hoy `ecu.landingconvierte.cl`). Después actualiza el dominio en estos lugares:
    - `ALLOWED_ORIGIN` en `worker/wrangler.toml` (y `npx wrangler@3 deploy` de nuevo);
    - `domain` y `meta.canonical` en el contenido (desde el editor, con **Opciones avanzadas**);
    - `robots.txt` y `sitemap.xml`;

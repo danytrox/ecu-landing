@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://ecu-landing.danery-arriagada.workers.dev/sitemap.xml
+Sitemap: https://ecu.landingconvierte.cl/sitemap.xml
